@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cheksiz Ummon — Kema O'yini</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="ocean-canvas"></canvas>
+
+    <!-- Yuqori ko'rsatkichlar (HUD) -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="stat-pill">
+                <span class="label">MASOFA</span>
+                <span id="dist-val">0 m</span>
+            </div>
+            <div class="stat-pill">
+                <span class="label">XAZINALAR</span>
+                <span id="chest-val" class="gold">0</span>
+            </div>
+            <div class="stat-pill">
+                <span class="label">REKORD</span>
+                <span id="best-val" class="cyan">0 m</span>
+            </div>
+            <div class="stat-pill">
+                <span class="label">TEZLIK</span>
+                <span id="speed-val">0 uz</span>
+            </div>
+        </div>
+
+        <!-- Mobil boshqaruv tugmalari -->
+        <div id="touch-controls">
+            <div class="t-group">
+                <button id="btn-left" class="t-btn">◀</button>
+                <button id="btn-right" class="t-btn">▶</button>
+            </div>
+            <div class="t-group">
+                <button id="btn-slow" class="t-btn t-slow">Sekin</button>
+                <button id="btn-forward" class="t-btn t-go">Suzish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bosh menyu -->
+    <div id="start-screen" class="overlay">
+        <div class="panel">
+            <h1 class="title">CHEK-SIZ <span>UMMON</span></h1>
+            <p class="subtitle">Kemani boshqarib cheksiz ummonda suzing, qoyalar va girdoblardan aylanib o'ting, suzuvchi xazinalarni yig'ing!</p>
+            <p class="best-line">Eng uzoq masofa: <strong id="start-best">0 m</strong></p>
+
+            <div class="controls-box">
+                <div><strong>W / ↑</strong> — Oldinga suzish va tezlanish</div>
+                <div><strong>A / ←</strong> va <strong>D / →</strong> — Chapga va o'ngga burilish</div>
+                <div><strong>S / ↓</strong> — Sekinlash / Orqaga</div>
+                <div><strong>🪨 Qoyalar &amp; 🌀 Girdoblar</strong> — Ehtiyot bo'ling, aylanib o'ting!</div>
+                <div><strong>📦 Xazinalar</strong> — Qo'shimcha masofa va ball beradi</div>
+            </div>
+
+            <button id="start-btn" class="btn-primary">Suzishni boshlash</button>
+        </div>
+    </div>
+
+    <!-- O'yin tugash oynasi -->
+    <div id="gameover-screen" class="overlay hidden">
+        <div class="panel">
+            <h2 id="gameover-title" class="over-title">KEMA TO'XTADI!</h2>
+            <div class="result-box">
+                <div class="res-row"><span>Bosib o'tilgan masofa:</span> <strong id="final-dist">0 m</strong></div>
+                <div class="res-row"><span>Yig'ilgan xazinalar:</span> <strong id="final-chests" class="gold">0</strong></div>
+                <div class="res-row"><span>Eng yaxshi rekord:</span> <strong id="end-best" class="cyan">0 m</strong></div>
+            </div>
+            <button id="restart-btn" class="btn-primary">Qayta suzish</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
